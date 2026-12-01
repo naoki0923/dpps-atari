@@ -9,9 +9,8 @@
 #   - intervals are stored in a prioritized replay buffer, and
 #   - an entropy term is computed on states drawn from a FIFO buffer of recently visited states.
 #
-# It is functionally identical to the version used for the experiments in the paper;
-# only unused options were removed, comments were rewritten, and the hard-coded
-# constants were exposed as command-line arguments with the same default values.
+# It is the code used for the experiments in the paper, cleaned up for release without
+# changing the computation.
 import copy
 import os
 import random
