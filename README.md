@@ -9,7 +9,7 @@ The script is derived from the DQN implementation for Atari in [CleanRL](https:/
 ## Requirements
 
 - Python 3.10
-- A CUDA GPU is recommended. The experiments used one NVIDIA GeForce RTX 4080 per run.
+- A CUDA GPU is recommended. The experiments used an NVIDIA GeForce RTX 4080.
 - The package versions used for the experiments are listed in `requirements.txt`.
 
 ```bash
@@ -38,7 +38,7 @@ Add `--track --wandb-project-name <project>` to log to Weights & Biases. Without
 tensorboard --logdir runs
 ```
 
-The evaluation score reported in the paper is `eval/episodic_return`: every 100,000 steps, 10 episodes are played with greedy action selection, rewards are not clipped, an episode lasts until all lives are lost, and the average original game score is recorded. In our setup, one run of 10 million steps took roughly 10 to 13 hours, with three runs sharing one RTX 4080.
+The evaluation score reported in the paper is `eval/episodic_return`: every 100,000 steps, 10 episodes are played with greedy action selection, rewards are not clipped, an episode lasts until all lives are lost, and the average original game score is recorded. In our setup, one run of 10 million steps took about 7 to 13 hours on an RTX 4080; the Pong, Breakout, and Gravitar runs were executed three at a time on the same GPU.
 
 ## Options
 
@@ -67,11 +67,12 @@ The runs in the paper were executed with an earlier copy of this script that was
 - unused imports, unused options (epsilon-greedy schedule, rollout settings, model upload) and unused variables were removed;
 - the entropy coefficient, the label-smoothing weight and the mirror-descent step size, which were hard-coded, became arguments with the same default values;
 - the prioritized-replay arguments are now passed to the buffer. In the experimental copy they were not passed, and the buffer used its own defaults (alpha 0.6, beta 0.4), which are the values in Table 1 and the defaults here;
-- recording the evaluation video became optional, and the Weights & Biases video upload happens only with `--track`;
+- recording the evaluation video became optional (`--save-eval-video`). In the experimental copy, a video was recorded at every evaluation and uploaded to Weights & Biases only at step 10,000,000; here, with `--save-eval-video --track`, it is uploaded at every evaluation;
+- the default number of training steps was changed from 10,001,000 to 10,000,000, the value given on the command line in all runs of the paper;
 - the evaluation of a saved model with CleanRL's epsilon-greedy DQN evaluator was removed, because it does not apply to a softmax policy;
 - variables, classes and comments were renamed or rewritten.
 
-We checked that this script and the experimental copy produce bit-identical network parameters after 3,000 steps of training on Breakout with the same seed on a CPU. Results on a GPU are not bit-reproducible across hardware and library versions, and the evaluation episodes are not seeded, so individual learning curves will differ from those in the paper while their statistics should agree.
+We checked that this script and the experimental copy produce bit-identical network parameters after 3,000 steps of training on Breakout with the same seed on a CPU (this check used gymnasium 0.29.1 and ale-py 0.9.1, which include the Atari ROMs, for both scripts). Results on a GPU are not bit-reproducible across hardware and library versions, and the evaluation episodes are not seeded, so individual learning curves will differ from those in the paper while their statistics should agree.
 
 ## License
 

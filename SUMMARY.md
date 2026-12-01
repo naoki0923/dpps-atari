@@ -7,4 +7,4 @@ This package contains the implementation of deep policy-based profit sharing (DP
 - `README.md`: installation, the commands that reproduce the experiments (four games, five seeds, 10 million steps each), the meaning of the arguments, and how this release relates to the code used for the experiments.
 - `LICENSE`: MIT License, including the copyright notice of CleanRL.
 
-The baselines (DQN, Rainbow, and PPO) were run with the unmodified CleanRL scripts `dqn_atari.py`, `rainbow_atari.py`, and `ppo_atari.py` with their default hyperparameters, except that PPO used a single environment (`--num-envs 1`). They are not included here.
+The baselines (DQN, Rainbow, and PPO) were run with the CleanRL scripts `dqn_atari.py`, `rainbow_atari.py`, and `ppo_atari.py` with their default hyperparameters, except that PPO used a single environment (`--num-envs 1`). They are not included here.

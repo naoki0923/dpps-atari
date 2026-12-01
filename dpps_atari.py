@@ -325,8 +325,9 @@ class PrioritizedIntervalReplayBuffer(IntervalReplayBuffer):
 def mirror_descent_target(data, policy, target_policy, num_actions, eta, label_smoothing, device):
     """Mirror-descent target policy (Section V-B).
 
-    The reinforcement signal gamma^k * log(1 + r) of the selected action is centered by its
-    expectation under the target network's policy and standardized over the action axis.
+    The credit g = gamma^k * ln(1 + tanh r) is placed on the selected action (tanh r is the reward
+    stored in the buffer), centered by its expectation under the target network's policy (the old
+    policy), and standardized over the action axis.
     The target is pi_old * exp(eta * signal), normalized and mixed with the uniform distribution.
     """
     obs_tensor = torch.as_tensor(data.observations, device=device).squeeze()
