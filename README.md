@@ -42,7 +42,7 @@ The evaluation score reported in the paper is `eval/episodic_return`: every 100,
 
 ## Options
 
-The hyperparameters in Table 1 of the paper are command-line arguments, and their defaults are the values in the table. Run `python dpps_atari.py --help` for the full list. The main ones are:
+The hyperparameters in Table 1 of the paper are command-line arguments whose defaults are the values in the table; the input frame size (84 x 84 x 4) and the optimizer (Adam) are fixed in the code. Run `python dpps_atari.py --help` for the full list. The main ones are:
 
 | Argument | Default | Meaning |
 |---|---|---|
@@ -51,7 +51,7 @@ The hyperparameters in Table 1 of the paper are command-line arguments, and thei
 | `--batch-size` | 32 | minibatch size drawn from each buffer |
 | `--learning-starts` | 1000 | training starts after this step |
 | `--train-frequency` | 4 | steps between updates |
-| `--gamma` | 0.99 | common ratio of the credit assignment |
+| `--gamma` | 0.99 | discount factor of the credit assignment |
 | `--tau`, `--target-network-frequency` | 0.001, 4 | soft update of the target network |
 | `--prioritized-replay-alpha`, `--prioritized-replay-beta` | 0.6, 0.4 | prioritized replay |
 | `--eta` | 1.0 | step size of the mirror-descent target |
@@ -63,7 +63,9 @@ The hyperparameters in Table 1 of the paper are command-line arguments, and thei
 
 ## Relation to the experiments
 
-This script is the code used for the experiments in the paper, cleaned up for release without changing the computation. We checked that it produces bit-identical network parameters to the experimental version after 3,000 steps of training on Breakout with the same seed on a CPU (this check used gymnasium 0.29.1 and ale-py 0.9.1 for both). Results on a GPU are not bit-reproducible across hardware and library versions, and the evaluation episodes are not seeded, so individual learning curves will differ from those in the paper while their statistics should agree.
+This script is the code used for the experiments in the paper, cleaned up for release without changing the computation. We checked that, with the same seed, it produces bit-identical network parameters to the experimental version after 3,000 steps of training on Breakout, running both scripts on a CPU in the same environment.
+
+Because GPU computations are not deterministic and the evaluation episodes are not seeded, rerunning the experiments gives learning curves that vary from run to run; the results in the paper are means and standard deviations over five runs.
 
 ## License
 

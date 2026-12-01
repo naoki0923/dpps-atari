@@ -72,7 +72,7 @@ class Args:
     buffer_size: int = 10000
     """the capacity of the prioritized buffer and of the visited-state buffer"""
     gamma: float = 0.99
-    """the common ratio of the geometric credit assignment"""
+    """the discount factor of the credit assignment"""
     tau: float = 0.001
     """the soft update rate of the target network"""
     target_network_frequency: int = 4
